@@ -1,6 +1,12 @@
 User:Leopires01
 senha:Leo*4010
-Status cod https://developer.mozilla.org/en-US/docs/Web/HTTP/Status   
+Status cod https://developer.mozilla.org/en-US/docs/Web/HTTP/Status 
+
+usuario:cinemark
+senha:djangomaster
+
+usuário:ingresso
+senha:ingresso0
 
 -- Passos para criar as apps do Projeto Flix API:
 1º - Criar o ambiente virtual - python -m venv venv
@@ -34,7 +40,56 @@ Status cod https://developer.mozilla.org/en-US/docs/Web/HTTP/Status
 8° - git remote add origen https://github.com/leopires01/flix-api - Mostrar qual repositório o projeto deve ser enviado.
 9° - git push -u origen master - Empurrar o código 
 
+Metodos de APIs mais utilizados:
+GET - Recupera dados de um recurso.
+Exemplo: GET /users → retorna lista de usuários
+         GET /users/1 → retorna usuário com ID 1
 
+POST - Cria um novo recurso.
+Exemplo: POST /users com corpo JSON → cria um novo usuário
+
+PUT - Atualiza um recurso inteiro (substitui todos os dados).
+Exemplo: PUT /users/1 → substitui todos os dados do usuário ID 1 pelos enviados no corpo
+
+PATCH - Atualiza parcialmente um recurso (só os campos enviados).
+Exemplo: PATCH /users/1 com { "email": "novo@email.com" } → altera só o e-mail
+
+DELETE - Remove um recurso.
+Exemplo: DELETE /users/1 → apaga o usuário ID 1
+
+--Serializer
+Serelizer - Usado em API para serializar os dados e estruturalos no formato de Json.
+No serializar e permitido fazer validação nos campos de entradas de dados.Obs: Sempre que for validar um campo precisa colocar o 'Validate_'
+Campo calculado no serializer, campo que não existe no model: Sempre que for colocar um campo colocado precisa colocar 'get_'
+
+--Autenticação JWT
+Criar uma app especifica para autenticação
+colocar oa app no INSTALED_APPS
+criar uma url para autenticação
+Colar uma configuração personalizada do DRF no settings, é classe de autenticação padrão simple-JWT:
+    REST_FRAMEWORK = {
+  'DEFAULT_AUTHENTICATION_CLASSES': (
+       'rest_framework_simplejwt.authentication.JWTAuthentication',
+    )
+}
+
+- Bloquer os endpoits para acessar somente com o token
+adicionar nas views 'permission_classes = (IsAuthenticated,)'
+
+-from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView, TokenVerifyView
+    TokenObtainPairView - Obter Token
+    TokenRefreshView - Refresh Token
+    TokenVerifyView - Verificar Token
+
+- Sobrescrevendo as configurações padrões do JWT pelo app(settings)
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=5),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+}    
+
+
+* Docmentação JWT - https://simplejwt-test.readthedocs.io/en/latest/getting_started.html
+* Verificar Token - https://jwt.io
 
 
 
@@ -100,15 +155,31 @@ class GenreRetriveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Genre.objects.all()
     serializer_class = GenreSerializer   
 
-
+OBSERVAÇÕES PYTHON 
 
 --Django Rest Framework:
 rest_framework - permite você importar pacotes da generics para criar as class based views(from rest_framework import generics).
 Obs: No gererics os metodos CRUD já estão prontos somente importar ()
 generics.ListCreateAPIView - 
 
-Serelizer - Usado em API para serializar os dados e estruturalos no formato de Json.
+--PEP
+PEP - Guia de proposta de melhorias do python - https://peps.python.org/pep-0000/
+PEP 8 - Guia de regras de escrita de código python 
+Classes tem que ser com Letra maiuscula(pascaslcase) - class MinhaClassse
+Função tem que ser com letras minuscula(snakecase) def minha_funcao
+Variáveis letras minúsculas(snakecase) - minha_variavel = 0
+Contante letras maiúsculas(snakecase) - MINHA_CONSTANTE = 10
+Após os import duas linhas em branco.
+Utilizar o 'flake8' para ajustar boas praticas de desenvolvimento de código.
 
-
-        
+--REST X RESTful
+REST - São as regras, arquitetura para desenvolver uma API.
+RESTful - É uma API que respeita todas as regras e padrões REST para desenvolvimento de uma API.
+Critérios que devem ser cumpridas são:
+- Sistema no formato cliente servidor.
+- Comunicação stateless -> Não guarda estado.    
+- Capacidade de armazenar dados em cache.   
+- Capacidade de armazenar dados em cache.
+- Interface uniforme.
+Dissertação REST de Roy Fielding: https://ics.uci.edu/~fielding/pubs/dissertation/fielding_dissertation.pdf
 
